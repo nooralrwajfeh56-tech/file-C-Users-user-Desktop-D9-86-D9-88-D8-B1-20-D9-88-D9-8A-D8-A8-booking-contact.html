@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصور والفيديو - لوفينج هومز</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="controls-group">
+            <button id="langToggle" class="control-btn" title="تبديل اللغة">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text">EN</span>
+            </button>
+
+            <div class="zoom-controls">
+                <button id="zoomOut" class="control-btn" title="تصغير">🔍-</button>
+                <span id="zoomLevel" class="zoom-level">100%</span>
+                <button id="zoomIn" class="control-btn" title="تكبير">🔍+</button>
+                <button id="resetZoom" class="control-btn" title="إعادة تعيين">↺</button>
+            </div>
+
+            <button id="darkModeToggle" class="control-btn" title="الوضع الداكن">
+                <span id="darkModeIcon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    🐕 <span data-en="Loving Homes">لوفينج هومز</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="gallery.html" class="active" data-en="Gallery">الصور والفيديو</a></li>
+                <li><a href="about.html" data-en="About">عن الفندق</a></li>
+                <li><a href="information.html" data-en="Information">معلومات</a></li>
+                <li><a href="booking-contact.html" data-en="Book & Contact">الحجز والاتصال</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1 data-en="Gallery">معرض الصور والفيديو</h1>
+    </section>
+
+    <!-- قسم الصور -->
+    <section class="gallery">
+        <div class="container">
+            <h2 data-en="Photos from Our Hotel">صور من فندقنا 📸</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/dog1.jpg" alt="كلب سعيد">
+                    <div class="overlay" data-en="Happy Dogs">🐕 كلاب سعيدة</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/dog2.jpg" alt="كلب جميل">
+                    <div class="overlay" data-en="Beautiful Dog">🐕 كلب جميل</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/dog3.jpg" alt="كلب يلعب">
+                    <div class="overlay" data-en="Dog Playing">🐕 كلب يلعب</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفيديو -->
+    <section class="videos">
+        <div class="container">
+            <h2 data-en="Videos from the Hotel">فيديو الكلاب 🎬</h2>
+            <div class="videos-grid">
+                <div class="video-item">
+                    <h4>🎥 <span data-en="Dogs Video">فيديو الكلاب</span></h4>
+                    <div class="video-wrapper">
+                        <!-- ✅ هنا مسار الفيديو -->
+                        <video 
+                            width="100%" 
+                            height="auto" 
+                            controls 
+                            preload="metadata"
+                            style="background-color: #000; border-radius: 10px;">
+                            <source src="dog4.mp4" type="video/mp4">
+                            فيديو غير مدعوم
+                        </video>
+                    </div>
+                    <p data-en="Enjoy watching our beautiful dogs">استمتع برؤية كلابنا الجميلة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معلومات المعرض -->
+    <section class="gallery-info">
+        <div class="container">
+            <div class="info-box">
+                <h3><span data-en="Gallery Information">📋 معلومات المعرض</span></h3>
+                <p>في لوفينج هومز، نحن فخورون بتقديم خدمات عالية الجودة لكلابك الأليفة.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 لوفينج هومز - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجز والاتصال - لوفينج هومز</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS للخريطة -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="controls-group">
+            <button id="langToggle" class="control-btn" title="تبديل اللغة">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text">EN</span>
+            </button>
+
+            <div class="zoom-controls">
+                <button id="zoomOut" class="control-btn" title="تصغير">🔍-</button>
+                <span id="zoomLevel" class="zoom-level">100%</span>
+                <button id="zoomIn" class="control-btn" title="تكبير">🔍+</button>
+                <button id="resetZoom" class="control-btn" title="إعادة تعيين">↺</button>
+            </div>
+
+            <button id="darkModeToggle" class="control-btn" title="الوضع الداكن">
+                <span id="darkModeIcon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🐕 <span data-en="Loving Homes">لوفينج هومز</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="gallery.html" data-en="Gallery">الصور والفيديو</a></li>
+                <li><a href="about.html" data-en="About">عن الفندق</a></li>
+                <li><a href="booking-contact.html" class="active" data-en="Book & Contact">الحجز والاتصال</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1 data-en="Booking & Contact">الحجز والاتصال</h1>
+    </section>
+
+    <!-- Tab Navigation -->
+    <div class="tab-container">
+        <div class="container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="booking" data-en="Book Your Dog">احجز لكلبك</button>
+                <button class="tab-btn" data-tab="contact" data-en="Contact Us">اتصل بنا</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Tab -->
+    <section id="booking" class="tab-content active">
+        <div class="container">
+            <div class="booking-form-wrapper">
+                <h2 data-en="Booking Form">نموذج الحجز</h2>
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ownerName" data-en="Owner's Full Name">الاسم الكامل للمالك *</label>
+                            <input type="text" id="ownerName" name="ownerName" required placeholder="أدخل اسمك الكامل">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-en="Email">البريد الإلكتروني *</label>
+                            <input type="email" id="email" name="email" required placeholder="أدخل بريدك الإلكتروني">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" data-en="Phone">رقم الهاتف *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="أدخل رقم هاتفك">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dogName" data-en="Dog's Name">اسم الكلب *</label>
+                            <input type="text" id="dogName" name="dogName" required placeholder="ما اسم كلبك؟">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dogBreed" data-en="Dog Breed">نوع السلالة *</label>
+                            <input type="text" id="dogBreed" name="dogBreed" required placeholder="مثال: لابرادور، جيرمان شيبرد">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dogAge" data-en="Dog's Age (Years)">عمر الكلب (بالسنوات) *</label>
+                            <input type="number" id="dogAge" name="dogAge" required min="0" placeholder="أدخل عمر كلبك">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="healthIssues" data-en="Health Issues">الحالات الصحية والمشاكل الصحية (إن وجدت) *</label>
+                        <textarea id="healthIssues" name="healthIssues" rows="4" required placeholder="أخبرنا عن أي مشاكل صحية أو حساسيات..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="specialNeeds" data-en="Special Needs">احتياجات خاصة</label>
+                            <textarea id="specialNeeds" name="specialNeeds" rows="3" placeholder="أي معلومات إضافية أو احتياجات خاصة؟"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="behavior" data-en="Dog Behavior">سلوك الكلب *</label>
+                            <select id="behavior" name="behavior" required>
+                                <option value="">اختر...</option>
+                                <option value="friendly" data-en="Friendly and Social">ودود وقابل للاختلاط</option>
+                                <option value="shy" data-en="Shy or Cautious">خجول أو حذر</option>
+                                <option value="aggressive" data-en="Aggressive or Sensitive">عدواني أو حساس</option>
+                                <option value="mixed" data-en="Mixed">مختلط</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn" data-en="Check-in Date">تاريخ الدخول *</label>
+                            <input type="date" id="checkIn" name="checkIn" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkOut" data-en="Check-out Date">تاريخ الخروج *</label>
+                            <input type="date" id="checkOut" name="checkOut" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-en="Required Services">الخدمات المطلوبة *</label>
+                        <div class="services-checkboxes">
+                            <label><input type="checkbox" name="services" value="accommodation"> <span data-en="Luxury Accommodation">الإقامة الفاخرة</span></label>
+                            <label><input type="checkbox" name="services" value="grooming"> <span data-en="Grooming & Care">خدمات التنظيف والعناية</span></label>
+                            <label><input type="checkbox" name="services" value="training"> <span data-en="Training & Exercise">التدريب والتمارين</span></label>
+                            <label><input type="checkbox" name="services" value="medical"> <span data-en="Medical Check-up">الفحص الطبي</span></label>
+                            <label><input type="checkbox" name="services" value="nutrition"> <span data-en="Special Diet">خطة غذائية خاصة</span></label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><input type="checkbox" id="agreeTerms" name="agreeTerms" required> <span data-en="I agree to the terms">أوافق على شروط وأحكام الفندق</span></label>
+                    </div>
+
+                    <button type="submit" class="submit-btn" data-en="Confirm Booking">تأكيد الحجز</button>
+                </form>
+            </div>
+
+            <div class="booking-info">
+                <h3 data-en="Important Information">معلومات مهمة</h3>
+                <div class="info-box">
+                    <p><strong data-en="Confirmation:">🔸 التأكيد:</strong> <span data-en="Confirmation will be sent via email within 24 hours">سيتم التأكيد عن طريق البريد الإلكتروني خلال 24 ساعة</span></p>
+                    <p><strong data-en="Cancellation:">🔸 الإلغاء:</strong> <span data-en="Free cancellation 48 hours before check-in">الإلغاء بدون رسوم قبل 48 ساعة من الدخول</span></p>
+                    <p><strong data-en="Policy:">🔸 السياسة:</strong> <span data-en="All dogs must be vaccinated and healthy">جميع كلابك يجب أن تكون محصنة وصحية</span></p>
+                    <p><strong data-en="Prices:">🔸 الأسعار:</strong> <span data-en="Starting from $50 per day depending on services">تبدأ من 50 دولار يومياً حسب الخدمات</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="successMessage" class="success-message" style="display:none;">
+            <h2 data-en="Booking Request Received Successfully!">✅ تم استلام طلب الحجز بنجاح!</h2>
+            <p data-en="We will contact you soon to confirm">سيتم التواصل معك قريباً للتأكيد</p>
+        </div>
+    </section>
+
+    <!-- Contact Tab -->
+    <section id="contact" class="tab-content">
+        <div class="container">
+            <div class="contact-grid-combined">
+                <div class="contact-info-section">
+                    <h2 data-en="Contact Information">معلومات التواصل</h2>
+                    
+                    <div class="info-item">
+                        <h4 data-en="Phone">📞 الهاتف</h4>
+                        <p>+966 (50) 123-4567</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4 data-en="Email">📧 البريد الإلكتروني</h4>
+                        <p>info@loving-homes.com</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4 data-en="Address">📍 العنوان</h4>
+                        <p data-en="King Fahd Street, Riyadh, Saudi Arabia">شارع الملك فهد، الرياض، المملكة العربية السعودية</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h4 data-en="Working Hours">⏰ ساعات العمل</h4>
+                        <p data-en="Saturday - Thursday: 9:00 AM - 6:00 PM">السبت - الخميس: 9:00 صباحاً - 6:00 مساءً</p>
+                        <p data-en="Friday: 12:00 PM - 6:00 PM">الجمعة: 12:00 ظهراً - 6:00 مساءً</p>
+                    </div>
+
+                    <div class="social-links">
+                        <h4 data-en="Follow Us">تابعنا على وسائل التواصل</h4>
+                        <a href="#" class="social-btn">📘 <span data-en="Facebook">فيسبوك</span></a>
+                        <a href="#" class="social-btn">📷 <span data-en="Instagram">إنستجرام</span></a>
+                        <a href="#" class="social-btn">🐦 <span data-en="Twitter">تويتر</span></a>
+                    </div>
+
+                    <!-- خريطة هونج كونج -->
+                    <div class="info-item">
+                        <h4 data-en="Hotel Location on Map">📍 موقع الفندق على الخريطة (هونج كونج)</h4>
+                        <div id="map" style="width: 100%; height: 350px; border-radius: 8px; margin-top: 15px; border: 2px solid #ddd;"></div>
+                    </div>
+                </div>
+
+                <div class="contact-form-section">
+                    <h2 data-en="Send us a Message">أرسل لنا رسالة</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName" data-en="Full Name">الاسم الكامل</label>
+                            <input type="text" id="contactName" name="contactName" required placeholder="أدخل اسمك">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail" data-en="Email">البريد الإلكتروني</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required placeholder="أدخل بريدك الإلكتروني">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone" data-en="Phone">رقم الهاتف</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" required placeholder="أدخل رقم هاتفك">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject" data-en="Subject">الموضوع</label>
+                            <input type="text" id="contactSubject" name="contactSubject" required placeholder="ما الموضوع؟">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage" data-en="Message">الرسالة</label>
+                            <textarea id="contactMessage" name="contactMessage" rows="5" required placeholder="اكتب رسالتك هنا..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn" data-en="Send Message">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="contactSuccessMessage" class="success-message" style="display:none;">
+            <h2 data-en="Message Sent Successfully!">✅ تم إرسال رسالتك بنجاح!</h2>
+            <p data-en="We will contact you soon">سيتم التواصل معك قريباً</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Loving Homes - All Rights Reserved">&copy; 2026 لوفينج هومز - جميع الحقوق محفوظة</p>
+            <p data-en="Phone: 123456789 | Email: info@loving-homes.com">📞 الهاتف: 123456789 | 📧 البريد: info@loving-homes.com</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS للخريطة -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- سكريبت الخريطة -->
+    <script>
+        // تهيئة الخريطة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إحداثيات هونج كونج
+            var hongKongLocation = [22.3193, 114.1694];
+            
+            // إنشاء الخريطة
+            var map = L.map('map').setView(hongKongLocation, 12);
+            
+            // إضافة طبقة الخريطة (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            }).addTo(map);
+            
+            // إضافة علامة في موقع الفندق
+            L.marker(hongKongLocation).addTo(map)
+                .bindPopup('<b>🐕 لوفينج هومز</b><br>هونج كونج<br>Loving Homes Hotel')
+                .openPopup();
+        });
+    </script>
+</body>
+</html>

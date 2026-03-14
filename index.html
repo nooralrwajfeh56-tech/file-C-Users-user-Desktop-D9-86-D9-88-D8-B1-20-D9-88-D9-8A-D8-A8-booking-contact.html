@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوفينج هومز - فندق الكلاب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="controls-group">
+            <button id="langToggle" class="control-btn" title="تبديل اللغة">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text">EN</span>
+            </button>
+
+            <div class="zoom-controls">
+                <button id="zoomOut" class="control-btn" title="تصغير">🔍-</button>
+                <span id="zoomLevel" class="zoom-level">100%</span>
+                <button id="zoomIn" class="control-btn" title="تكبير">🔍+</button>
+                <button id="resetZoom" class="control-btn" title="إعادة تعيين">↺</button>
+            </div>
+
+            <button id="darkModeToggle" class="control-btn" title="الوضع الداكن">
+                <span id="darkModeIcon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    🐕 <span data-en="Loving Homes">لوفينج هومز</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-en="Home">الرئيسية</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="gallery.html" data-en="Gallery">الصور والفيديو</a></li>
+                <li><a href="about.html" data-en="About">عن الفندق</a></li>
+                <li><a href="information.html" data-en="Information">معلومات</a></li>
+                <li><a href="booking-contact.html" data-en="Book & Contact">الحجز والاتصال</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 data-en="Welcome to Loving Homes">مرحباً بكم في لوفينج هومز</h1>
+            <p data-en="The best dog hotel in the city">أفضل فندق للكلاب الأليفة في المدينة</p>
+            <a href="booking-contact.html" class="cta-btn" data-en="Book Now">احجز الآن</a>
+        </div>
+        <div class="hero-image">
+            <img src="images/dog3.jpg" alt="كلب سعيد">
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="container">
+            <h2 data-en="Why Loving Homes?">لماذا لوفينج هومز؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3 data-en="Comfortable Stay">إقامة مريحة</h3>
+                    <p data-en="Luxurious and comfortable rooms for your beloved dog">غرف فاخرة ومريحة لكلبك الحبيب</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3 data-en="Healthcare">عناية صحية</h3>
+                    <p data-en="24/7 health monitoring and care">مراقبة صحية على مدار الساعة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3 data-en="Fun Activities">أنشطة ممتعة</h3>
+                    <p data-en="Games and activities to make your dog happy">ألعاب وأنشطة لإسعاد كلبك</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🍳</div>
+                    <h3 data-en="Healthy Food">طعام صحي</h3>
+                    <p data-en="Balanced nutritious meals">وجبات غذائية متوازنة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Loving Homes - All Rights Reserved">&copy; 2026 لوفينج هومز - جميع الحقوق محفوظة</p>
+            <p data-en="Phone: 123456789 | Email: info@loving-homes.com">📞 الهاتف: 123456789 | 📧 البريد: info@loving-homes.com</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

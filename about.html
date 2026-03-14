@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن الفندق - لوفينج هومز</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="controls-group">
+            <button id="langToggle" class="control-btn" title="تبديل اللغة">
+                <span class="lang-icon">🌐</span>
+                <span class="lang-text">EN</span>
+            </button>
+
+            <div class="zoom-controls">
+                <button id="zoomOut" class="control-btn" title="تصغير">🔍-</button>
+                <span id="zoomLevel" class="zoom-level">100%</span>
+                <button id="zoomIn" class="control-btn" title="تكبير">🔍+</button>
+                <button id="resetZoom" class="control-btn" title="إعادة تعيين">↺</button>
+            </div>
+
+            <button id="darkModeToggle" class="control-btn" title="الوضع الداكن">
+                <span id="darkModeIcon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    🐕 <span data-en="Loving Homes">لوفينج هومز</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" data-en="Home">الرئيسية</a></li>
+                <li><a href="services.html" data-en="Services">الخدمات</a></li>
+                <li><a href="gallery.html" data-en="Gallery">الصور والفيديو</a></li>
+                <li><a href="about.html" class="active" data-en="About">عن الفندق</a></li>
+                <li><a href="information.html" data-en="Information">معلومات</a></li>
+                <li><a href="booking-contact.html" data-en="Book & Contact">الحجز والاتصال</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1 data-en="About Loving Homes">عن لوفينج هومز</h1>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 data-en="Our Story">قصتنا</h2>
+                <p data-en="Loving Homes was founded in 2015 with a simple vision: to provide the best possible care for our four-legged friends. We believe that every dog deserves love, care, and attention.">تأسست لوفينج هومز عام 2015 برؤية بسيطة: توفير أفضل عناية ممكنة لأصدقائنا الأربع الأرجل. 
+                   نحن نؤمن بأن كل كلب يستحق الحب والرعاية والاهتمام.</p>
+                
+                <h2 data-en="Our Mission">رسالتنا</h2>
+                <p data-en="We aim to provide a safe and comfortable environment for your pets when you are away. Our specialized team ensures that every dog feels loved and cared for as if they were at home.">نسعى لتوفير بيئة آمنة ومريحة لكلابك الأليفة عندما تكون بعيداً عنهم. فريقنا المتخصص يضمن 
+                   أن يشعر كل كلب بالحب والرعاية كما لو كان في منزله.</p>
+                
+                <h2 data-en="Our Team">فريقنا</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">👨‍⚕️</div>
+                        <h4 data-en="Dr. Ahmed Mohammed">د. أحمد محمد</h4>
+                        <p data-en="Specialized Veterinarian">طبيب بيطري متخصص</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">👩‍💼</div>
+                        <h4 data-en="Fatima Ali">فاطمة علي</h4>
+                        <p data-en="Professional Dog Trainer">مدربة كلاب محترفة</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">👨‍💼</div>
+                        <h4 data-en="Mahmoud Hassan">محمود حسن</h4>
+                        <p data-en="Daily Care Supervisor">مشرف الرعاية اليومية</p>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">👩‍⚕️</div>
+                        <h4 data-en="Layla Ibrahim">ليلى إبراهيم</h4>
+                        <p data-en="Specialized Nurse">تمريضة متخصصة</p>
+                    </div>
+                </div>
+
+                <h2 data-en="Our Values">قيمنا</h2>
+                <ul class="values-list">
+                    <li data-en="Compassion and kindness towards all animals">🤝 الرحمة والعطف تجاه جميع الحيوانات</li>
+                    <li data-en="Quality and excellence in service">🏆 الجودة والتميز في الخدمة</li>
+                    <li data-en="Transparency and responsibility">💪 الشفافية والمسؤولية</li>
+                    <li data-en="Innovation and continuous improvement">🌟 الابتكار والتحسين المستمر</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-en="© 2026 Loving Homes - All Rights Reserved">&copy; 2026 لوفينج هومز - جميع الحقوق محفوظة</p>
+            <p data-en="Phone: 123456789 | Email: info@loving-homes.com">📞 الهاتف: 123456789 | 📧 البريد: info@loving-homes.com</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
